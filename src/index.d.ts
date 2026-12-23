@@ -1,17 +1,19 @@
 import type { DefineComponent } from "vue";
+import type { EChartsOption, EChartsType } from "echarts";
+import type { TooltipCarouselOptions } from "./echarts-tooltip-carousel";
 
 export interface VueEchartsProps {
-  option?: Record<string, unknown>;
+  option?: EChartsOption;
   noMerge?: boolean;
-  renderer?: string;
-  carousel?: Record<string, unknown> | null;
+  renderer?: "canvas" | "svg";
+  carousel?: TooltipCarouselOptions | null;
 }
 
 export interface VueEchartsMethods {
   initCarousel(): void;
   clearCarousel(): void;
   resizeChart(): void;
-  getChart(): any;
+  getChart(): EChartsType | null;
 }
 
 declare const VueEcharts: DefineComponent<

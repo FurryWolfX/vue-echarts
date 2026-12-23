@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [vue()],
   build: {
     lib: {
-      entry: "src/index.js",
+      entry: "src/index.ts",
       name: "VueEcharts",
       formats: ["umd"],
       fileName: () => "VueEcharts.js"

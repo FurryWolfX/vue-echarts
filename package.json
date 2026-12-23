@@ -13,14 +13,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "typecheck": "tsc --noEmit --runExternalCode"
   },
   "peerDependencies": {
     "echarts": "^6.1.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.8",
+    "@vue/content-mapper": "4.0.0-alpha.17",
     "echarts": "^6.1.0",
+    "typescript": "7.1.2",
     "vite": "^8.2.0",
     "vue": "^3.5.48"
   }

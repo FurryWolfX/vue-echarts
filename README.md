@@ -15,16 +15,12 @@
   </div>
 </template>
 
-<script>
+<script setup lang="ts">
+  import { shallowRef } from "vue";
+  import type { EChartsOption } from "echarts";
   import VueEcharts from "@wolfx/vue-echarts";
-  export default {
-    components: { VueEcharts },
-    data() {
-      return {
-        option
-      };
-    }
-  };
+
+  const option = shallowRef<EChartsOption>({});
 </script>
 ```
 
@@ -59,25 +55,23 @@
   </div>
 </template>
 
-<script>
+<script setup lang="ts">
+  import { ref, shallowRef } from "vue";
+  import type { EChartsOption } from "echarts";
   import VueEcharts from "@wolfx/vue-echarts";
-  export default {
-    components: { VueEcharts },
-    data() {
-      return {
-        option,
-        carousel: {
-          interval: 2000,
-          loopSeries: false,
-          seriesIndex: 0
-        }
-      };
-    }
-  };
+
+  const option = shallowRef<EChartsOption>({});
+  const carousel = ref({
+    interval: 2000,
+    loopSeries: false,
+    seriesIndex: 0
+  });
 </script>
 ```
 
 ## 直接使用
+
+浏览器直接运行下方示例时使用编译后的 JavaScript，不经过 TypeScript 编译。
 
 ```html
 <!DOCTYPE html>
@@ -98,29 +92,29 @@
     <script src="https://unpkg.com/echarts@6/dist/echarts.min.js"></script>
     <script src="./dist/VueEcharts.js"></script>
     <script>
-      const { createApp } = Vue;
+      const { createApp, ref } = Vue;
       createApp({
         components: { VueEcharts: VueEcharts.default },
-        data() {
-          return {
-            option: {
-              xAxis: {
-                type: "category",
-                boundaryGap: false,
-                data: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-              },
-              yAxis: {
-                type: "value"
-              },
-              series: [
-                {
-                  data: [820, 932, 901, 934, 1290, 1330, 1320],
-                  type: "line",
-                  areaStyle: {}
-                }
-              ]
-            }
-          };
+        setup() {
+          const option = ref({
+            xAxis: {
+              type: "category",
+              boundaryGap: false,
+              data: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+            },
+            yAxis: {
+              type: "value"
+            },
+            series: [
+              {
+                data: [820, 932, 901, 934, 1290, 1330, 1320],
+                type: "line",
+                areaStyle: {}
+              }
+            ]
+          });
+
+          return { option };
         }
       }).mount("#app");
     </script>
